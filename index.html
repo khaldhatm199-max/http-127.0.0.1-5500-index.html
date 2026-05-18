@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>hatm | Недвижимость в Казани</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        body { background: #f0ede8; padding: 0 0 30px 0; }
+        .app { max-width: 1400px; margin: 0 auto; background: #ffffff; border-radius: 0 0 32px 32px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .top-bar { background: white; border-bottom: 1px solid #e6e0d5; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .logo-hatm { font-size: 1.8rem; font-weight: 800; color: #5e3a22; }
+        .arrow-down { font-size: 1rem; margin-left: 5px; animation: bounce 1.5s infinite; display: inline-block; }
+        @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+        .slogan { font-size: 0.7rem; color: #a98c64; }
+        .nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-weight: 500; }
+        .nav-links span { cursor: pointer; color: #3a3a3a; padding: 5px 10px; border-radius: 40px; transition: 0.2s; }
+        .nav-links span:hover, .nav-links span.active { background: #f0e4d4; color: #5e3a22; }
+        .icons-group { display: flex; gap: 20px; align-items: center; }
+        .icon-btn { font-size: 1.3rem; color: #5a4a3a; cursor: pointer; position: relative; }
+        .badge { position: absolute; top: -8px; right: -12px; background: #e67e22; color: white; font-size: 0.6rem; border-radius: 30px; padding: 2px 6px; }
+        .auth-area { display: flex; gap: 12px; align-items: center; }
+        .auth-btn { background: #f0e4d4; border: none; padding: 8px 16px; border-radius: 30px; font-weight: 600; cursor: pointer; color: #5e3a22; }
+        .user-greeting { background: #f0e4d4; padding: 6px 14px; border-radius: 40px; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+        .user-greeting img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+        .main-layout { display: flex; flex-wrap: wrap; gap: 30px; padding: 30px; }
+        .filters { flex: 1.2; min-width: 260px; background: #fefaf5; border-radius: 28px; padding: 24px; border: 1px solid #f0e2d2; height: fit-content; }
+        .filters h3 { font-size: 1.3rem; color: #5e3a22; margin-bottom: 20px; border-left: 4px solid #b7873a; padding-left: 12px; }
+        .filter-group { margin-bottom: 20px; }
+        .filter-group h4 { font-size: 0.9rem; color: #7c5a3a; margin-bottom: 8px; }
+        .filter-group select, .filter-group input { width: 100%; padding: 10px; border-radius: 40px; border: 1px solid #e2d2bc; background: white; }
+        .price-input { display: flex; gap: 10px; }
+        button { background: #836e4a; color: white; border: none; border-radius: 40px; padding: 10px; width: 100%; margin-top: 10px; font-weight: bold; cursor: pointer; }
+        button.reset-btn { background: #cdb79e; color: #3e2a1c; }
+        .cards-area { flex: 3; }
+        .content-tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #f0e2d2; padding-bottom: 10px; flex-wrap: wrap; }
+        .tab-btn { background: none; border: none; font-size: 1rem; font-weight: 600; color: #7c5a3a; cursor: pointer; padding: 8px 16px; border-radius: 40px; width: auto; margin-top: 0; transition: 0.2s; }
+        .tab-btn.active { background: #f0e4d4; color: #5e3a22; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; margin-bottom: 35px; }
+        .card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.08); transition: transform 0.2s; border: 1px solid #f2e7db; position: relative; }
+        .card:hover { transform: translateY(-4px); }
+        .card-img { height: 200px; background-size: cover; background-position: center; background-color: #ddd0bd; }
+        .sold-badge { background: #b63a1a; display: inline-block; color: white; padding: 4px 12px; border-radius: 24px; font-size: 0.7rem; margin-bottom: 8px; }
+        .card-info { padding: 18px; }
+        .address { font-weight: 700; font-size: 1rem; color: #2e4a2c; }
+        .price { font-size: 1.5rem; font-weight: 800; color: #5e3a22; margin: 8px 0; }
+        .meta { font-size: 0.8rem; color: #6f5a42; display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+        .card-actions { display: flex; gap: 15px; margin-top: 12px; }
+        .card-actions i { cursor: pointer; font-size: 1.2rem; color: #a98c64; transition: 0.2s; }
+        .card-actions i.active { color: #e67e22; }
+        .detail-btn { background: #836e4a; display: inline-block; width: auto; padding: 8px 18px; margin-top: 12px; font-size: 0.85rem; border-radius: 40px; border: none; color: white; cursor: pointer; }
+        .add-form { background: #fef7ef; border-radius: 28px; padding: 20px; margin-top: 20px; border: 1px solid #eddbba; }
+        .form-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .form-row input, .form-row select { flex: 1; padding: 10px; border-radius: 48px; border: 1px solid #e2cfb3; background: white; }
+        footer { background: #5e3a22; color: #eedbc8; text-align: center; padding: 14px; font-size: 0.75rem; }
+        .message-item { background: #fefaf5; border-radius: 24px; padding: 16px; margin-bottom: 15px; border-left: 4px solid #b7873a; }
+        .empty-state { text-align: center; padding: 40px; color: #a98c64; }
+        .detail-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 500; justify-content: center; align-items: center; padding: 20px; }
+        .detail-card { background: white; max-width: 850px; width: 100%; max-height: 90vh; overflow-y: auto; border-radius: 40px; padding: 26px; position: relative; }
+        .close-detail { position: absolute; top: 20px; right: 24px; font-size: 28px; cursor: pointer; }
+        .detail-gallery { display: flex; gap: 12px; overflow-x: auto; margin: 18px 0; }
+        .gallery-img { width: 200px; height: 150px; object-fit: cover; border-radius: 24px; }
+        @media (max-width: 800px) { .top-bar { flex-direction: column; align-items: stretch; text-align: center; } .nav-links, .icons-group, .auth-area { justify-content: center; } .main-layout { flex-direction: column; padding: 20px; } .filters { width: 100%; } .cards-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div id="authScreen" class="auth-screen" style="min-height:100vh;display:flex;justify-content:center;align-items:center;background:#5e3a22;padding:20px;">
+        <div class="auth-card" style="background:white;max-width:400px;width:100%;border-radius:48px;padding:32px 24px;text-align:center;">
+            <h2>🏠 hatm</h2>
+            <input type="text" id="authName" placeholder="Имя (для регистрации)" style="width:100%;padding:14px;margin:10px 0;border-radius:48px;border:1px solid #e2cfb3;">
+            <input type="email" id="authEmail" placeholder="Email" style="width:100%;padding:14px;margin:10px 0;border-radius:48px;border:1px solid #e2cfb3;">
+            <input type="password" id="authPassword" placeholder="Пароль" style="width:100%;padding:14px;margin:10px 0;border-radius:48px;border:1px solid #e2cfb3;">
+            <button id="authSubmitBtn" style="background:#836e4a;color:white;border:none;border-radius:48px;padding:12px;width:100%;margin-top:12px;font-weight:bold;">Зарегистрироваться</button>
+            <button id="switchToLoginBtn" class="switch-btn" style="background:none;color:#5e3a22;text-decoration:underline;width:100%;margin-top:12px;">Уже есть аккаунт? Войти</button>
+        </div>
+    </div>
+
+    <div id="mainApp" style="display:none;">
+        <div class="app">
+            <div class="top-bar">
+                <div class="logo-area"><div><span class="logo-hatm">hatm <i class="fas fa-arrow-down arrow-down"></i></span></div><div class="slogan">Недвижимость в Казани</div></div>
+                <div class="nav-links"><span data-type="all">Все</span><span data-type="rent">Аренда</span><span data-type="sale">Продажа</span><span data-type="new">Новостройки</span></div>
+                <div class="icons-group"><div class="icon-btn" id="favoritesIconBtn"><i class="far fa-heart"></i><span id="favCount" class="badge">0</span></div><div class="icon-btn" id="cartIconBtn"><i class="fas fa-shopping-cart"></i><span id="cartCount" class="badge">0</span></div><div class="icon-btn" id="messagesIconBtn"><i class="far fa-comment-dots"></i><span id="msgCount" class="badge">0</span></div></div>
+                <div class="auth-area" id="authArea"><button class="auth-btn" id="logoutMainBtn">Выйти</button></div>
+            </div>
+            <div class="main-layout">
+                <div class="filters">
+                    <h3>🔍 Найти жильё</h3>
+                    <div class="filter-group"><h4>💰 Цена (млн ₽)</h4><div class="price-input"><input type="number" id="priceFrom" placeholder="от"><input type="number" id="priceTo" placeholder="до"></div></div>
+                    <div class="filter-group"><h4>🏘 Район</h4><select id="districtFilter"><option value="">Любой</option><option>Авиастроительный</option><option>Вахитовский</option><option>Советский</option><option>Приволжский</option><option>Ново-Савиновский</option></select></div>
+                    <div class="filter-group"><h4>🏢 Тип дома</h4><select id="houseTypeFilter"><option value="">Любой</option><option>кирпичный</option><option>монолитный</option><option>панельный</option></select></div>
+                    <div class="filter-group"><h4>📐 Комнатность</h4><select id="roomsFilter"><option value="">Все</option><option value="1">1 комната</option><option value="2">2 комнаты</option><option value="3">3+ комнаты</option></select></div>
+                    <button id="applyFiltersBtn">Показать</button><button id="resetFiltersBtn" class="reset-btn">Сбросить</button>
+                </div>
+                <div class="cards-area">
+                    <div class="content-tabs"><button class="tab-btn active" data-tab="list">🏠 Список</button><button class="tab-btn" data-tab="favorites">❤️ Избранное</button><button class="tab-btn" data-tab="cart">🛒 Корзина</button><button class="tab-btn" data-tab="messages">📩 Сообщения</button></div>
+                    <div id="listTab" class="tab-pane active"><div id="cardsContainer" class="cards-grid"></div></div>
+                    <div id="favoritesTab" class="tab-pane"><div id="favoritesContainer" class="cards-grid"></div></div>
+                    <div id="cartTab" class="tab-pane"><div id="cartContainer" class="cards-grid"></div></div>
+                    <div id="messagesTab" class="tab-pane"><div id="messagesContainer"></div></div>
+                    <div class="add-form"><h4>➕ Добавить объявление</h4><div class="form-row"><input type="text" id="newAddress" placeholder="Адрес"><input type="number" id="newPrice" placeholder="Цена (млн ₽)"><input type="text" id="newFloor" placeholder="Этаж"><input type="text" id="newRooms" placeholder="Комнат"><input type="text" id="newImage" placeholder="URL фото"><select id="newType"><option value="sale">Продажа</option><option value="rent">Аренда</option><option value="new">Новостройка</option></select><select id="newDistrict"><option>Авиастроительный</option><option>Вахитовский</option><option>Советский</option><option>Приволжский</option></select><select id="newHouseType"><option>кирпичный</option><option>монолитный</option><option>панельный</option></select><button id="addBtn">Добавить</button></div></div>
+                </div>
+            </div>
+            <footer>© hatm — агентство недвижимости в Казани</footer>
+        </div>
+    </div>
+
+    <div id="detailModal" class="detail-overlay"><div class="detail-card"><div class="close-detail" id="closeDetailBtn">✕</div><div id="detailContent"></div></div></div>
+
+    <script>
+        // ========== صور حقيقية لشقق سكنية (داخلية وخارجية) ==========
+        // صورة رئيسية لكل شقة (واجهة أو غرفة معيشة)
+        const mainImages = [
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500",  // غرفة معيشة عصرية
+            "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=500",  // شقة فاخرة
+            "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=500",  // غرفة نوم
+            "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=500",  // صالة
+            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500",  // مطبخ حديث
+            "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500",  // حمام أنيق
+            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=500",  // غرفة معيشة بأريكة
+            "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=500",  // شقة بلمسات خشبية
+            "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=500",  // غرفة طعام
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500"   // كرر واحدة للإكمال
+        ];
+        // صور إضافية للمعرض (داخلية)
+        const galleryImages = [
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500",
+            "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=500",
+            "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=500",
+            "https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=500",
+            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500",
+            "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500",
+            "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=500",
+            "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=500",
+            "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?w=500"
+        ];
+        const myPhoto = "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100"; // صورة رمزية
+
+        function getAreaByRooms(rooms) {
+            if (rooms >= 3) return Math.floor(Math.random() * (120 - 80 + 1) + 80);
+            if (rooms === 2) return Math.floor(Math.random() * (70 - 50 + 1) + 50);
+            return Math.floor(Math.random() * (45 - 20 + 1) + 20);
+        }
+
+        const rawApartments = [
+            { id:1, address:"Авалон Сити, Дом 1, кв.38", priceMln:13, floor:"8 этаж", rooms:1, sold:false, district:"Авиастроительный", houseType:"монолитный", description:"Светлая 1-комн, вид на парк.", type:"sale" },
+            { id:2, address:"Авалон Сити, Дом 3, кв.355", priceMln:18.5, floor:"18 этаж", rooms:3, sold:false, district:"Авиастроительный", houseType:"монолитный", description:"Панорамный вид.", type:"sale" },
+            { id:3, address:"Улица Лушникова, 3, кв.49", priceMln:7.5, floor:"5 этаж", rooms:2, sold:true, district:"Вахитовский", houseType:"кирпичный", description:"Продана.", type:"sale" },
+            { id:4, address:"Ул. Адоратского 1Б, кв.39", priceMln:19.5, floor:"7 этаж", rooms:2, sold:false, district:"Авиастроительный", houseType:"панельный", description:"Двухуровневая.", type:"sale" },
+            { id:5, address:"Улица Карбышева, 47/1, кв.69", priceMln:9.2, floor:"9 этаж", rooms:3, sold:false, district:"Советский", houseType:"кирпичный", description:"Балкон, тихий двор.", type:"rent" },
+            { id:6, address:"Улица Вишневского, 59а к1, кв.73", priceMln:20.5, floor:"1 этаж", rooms:2, sold:false, district:"Вахитовский", houseType:"монолитный", description:"Отдельный вход.", type:"rent" },
+            { id:7, address:"Авалон Сити, Дом 1, кв.29", priceMln:14, floor:"6 этаж", rooms:1, sold:false, district:"Авиастроительный", houseType:"монолитный", description:"Студия.", type:"new" },
+            { id:8, address:"Чистопольская улица, 61а, кв.116", priceMln:20, floor:"18 этаж", rooms:3, sold:false, district:"Советский", houseType:"панельный", description:"Вид на город.", type:"new" },
+            { id:9, address:"Чистопольская улица, 61а, кв.56", priceMln:12, floor:"10 этаж", rooms:1, sold:false, district:"Советский", houseType:"панельный", description:"Евроремонт.", type:"rent" },
+            { id:10, address:"проспект Победы, 50, кв.12", priceMln:15.2, floor:"4 этаж", rooms:2, sold:false, district:"Приволжский", houseType:"кирпичный", description:"Рядом парк.", type:"sale" }
+        ];
+
+        let apartments = rawApartments.map((apt, index) => {
+            let area = getAreaByRooms(apt.rooms);
+            let mainImg = mainImages[index % mainImages.length];
+            let extraImgs = [
+                galleryImages[(index + 1) % galleryImages.length],
+                galleryImages[(index + 3) % galleryImages.length],
+                galleryImages[(index + 5) % galleryImages.length]
+            ];
+            return { ...apt, area: area, image: mainImg, images: [mainImg, ...extraImgs] };
+        });
+        let nextId = 11;
+
+        let favorites = JSON.parse(localStorage.getItem("hatmFavorites")) || [];
+        let cart = JSON.parse(localStorage.getItem("hatmCart")) || [];
+        let messages = [
+            { id:1, text:"Здравствуйте, я на квартира которую на адрес Адоратского 1Б" },
+            { id:2, text:"Добрый день, меня интересует квартира на адрес Вишневского, 59а, подскажите ремонт недавно?" },
+            { id:3, text:"Здравствуйте! Есть ли возможность показать квартиру на Чистопольской завтра?" },
+            { id:4, text:"Добрый вечер, интересует студия в Авалон Сити. Свободна ли?" }
+        ];
+
+        function saveFavorites() { localStorage.setItem("hatmFavorites", JSON.stringify(favorites)); updateBadges(); }
+        function saveCart() { localStorage.setItem("hatmCart", JSON.stringify(cart)); updateBadges(); }
+        function updateBadges() {
+            document.getElementById("favCount").innerText = favorites.length;
+            document.getElementById("cartCount").innerText = cart.length;
+            document.getElementById("msgCount").innerText = messages.length;
+        }
+
+        let filters = { minPrice: null, maxPrice: null, district: "", houseType: "", rooms: "", typeFilter: "all" };
+        let currentUser = localStorage.getItem("hatmUser") ? JSON.parse(localStorage.getItem("hatmUser")) : null;
+
+        function filterApartments(list) {
+            let filtered = [...list];
+            if (filters.minPrice !== null) filtered = filtered.filter(a => a.priceMln >= filters.minPrice);
+            if (filters.maxPrice !== null) filtered = filtered.filter(a => a.priceMln <= filters.maxPrice);
+            if (filters.district) filtered = filtered.filter(a => a.district === filters.district);
+            if (filters.houseType) filtered = filtered.filter(a => a.houseType === filters.houseType);
+            if (filters.rooms) filtered = filtered.filter(a => a.rooms == filters.rooms);
+            if (filters.typeFilter !== "all") filtered = filtered.filter(a => a.type === filters.typeFilter);
+            return filtered;
+        }
+
+        function renderCards(containerId, list, showActions = true) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = "";
+            const filtered = filterApartments(list);
+            if (filtered.length === 0) { container.innerHTML = "<div class='empty-state'>Ничего не найдено</div>"; return; }
+            for (let apt of filtered) {
+                const card = document.createElement("div"); card.className = "card";
+                let soldTag = apt.sold ? `<div class="sold-badge">ПРОДАНО</div>` : "";
+                let isFav = favorites.includes(apt.id), isCart = cart.includes(apt.id);
+                let actions = showActions ? `<div class="card-actions"><i class="fas fa-heart ${isFav ? 'active' : ''}" data-id="${apt.id}" data-action="favorite"></i><i class="fas fa-shopping-cart ${isCart ? 'active' : ''}" data-id="${apt.id}" data-action="cart"></i></div>` : "";
+                card.innerHTML = `<div class="card-img" style="background-image: url('${apt.image}');"></div><div class="card-info">${soldTag}<div class="address">${apt.address}</div><div class="price">${apt.priceMln} млн ₽</div><div class="meta">🏢 ${apt.floor} • 🛏️ ${apt.rooms} комн. • 📐 ${apt.area} м²</div><div class="meta">🏘 ${apt.district} • ${apt.houseType}</div>${actions}<button class="detail-btn" data-id="${apt.id}">Подробнее →</button></div>`;
+                container.appendChild(card);
+            }
+            container.querySelectorAll(".detail-btn").forEach(btn => btn.addEventListener("click", (e) => showDetails(parseInt(btn.getAttribute("data-id")))));
+            if (showActions) {
+                container.querySelectorAll("[data-action='favorite']").forEach(el => el.addEventListener("click", (e) => { let id = parseInt(el.getAttribute("data-id")); toggleFavorite(id); refreshAll(); }));
+                container.querySelectorAll("[data-action='cart']").forEach(el => el.addEventListener("click", (e) => { let id = parseInt(el.getAttribute("data-id")); toggleCart(id); refreshAll(); }));
+            }
+        }
+        function refreshAll() { renderCards("cardsContainer", apartments, true); renderCards("favoritesContainer", apartments.filter(a => favorites.includes(a.id)), true); renderCards("cartContainer", apartments.filter(a => cart.includes(a.id)), true); }
+        function toggleFavorite(id) { favorites.includes(id) ? favorites = favorites.filter(i => i !== id) : favorites.push(id); saveFavorites(); refreshAll(); }
+        function toggleCart(id) { cart.includes(id) ? cart = cart.filter(i => i !== id) : cart.push(id); saveCart(); refreshAll(); }
+
+        function showDetails(id) {
+            const apt = apartments.find(a => a.id === id);
+            if (!apt) return;
+            const detailDiv = document.getElementById("detailContent");
+            let gallery = apt.images.map(img => `<img src="${img}" class="gallery-img" onerror="this.src='https://placehold.co/200x150'">`).join('');
+            detailDiv.innerHTML = `<h2>🏢 ${apt.address}</h2><div class="detail-gallery">${gallery}</div><p><strong>💰 Цена:</strong> ${apt.priceMln} млн ₽</p><p><strong>📍 Этаж:</strong> ${apt.floor}</p><p><strong>🛏️ Комнат:</strong> ${apt.rooms}</p><p><strong>📐 Площадь:</strong> ${apt.area} м²</p><p><strong>🏘 Район:</strong> ${apt.district}</p><p><strong>🏢 Тип дома:</strong> ${apt.houseType}</p><p><strong>📝 Описание:</strong> ${apt.description}</p><button class="detail-btn" id="closeThisDetail">Закрыть</button>`;
+            document.getElementById("detailModal").style.display = "flex";
+            document.getElementById("closeThisDetail")?.addEventListener("click", () => document.getElementById("detailModal").style.display = "none");
+        }
+
+        function renderMessages() {
+            const container = document.getElementById("messagesContainer");
+            if (!container) return;
+            if (messages.length === 0) { container.innerHTML = "<div class='empty-state'>Нет сообщений</div>"; return; }
+            container.innerHTML = messages.map(msg => `<div class="message-item"><strong>✉️ Новое сообщение:</strong> ${msg.text}</div>`).join('');
+        }
+
+        // Auth functions (simplified)
+        const authScreen = document.getElementById("authScreen");
+        const mainApp = document.getElementById("mainApp");
+        let authMode = "register";
+        function setAuthMode(mode) {
+            authMode = mode;
+            const title = authScreen.querySelector("h2");
+            if (mode === "register") { title.innerText = "🏠 Регистрация"; document.getElementById("authSubmitBtn").innerText = "Зарегистрироваться"; document.getElementById("switchToLoginBtn").innerText = "Уже есть аккаунт? Войти"; document.getElementById("authName").style.display = "block"; }
+            else { title.innerText = "🏠 Вход"; document.getElementById("authSubmitBtn").innerText = "Войти"; document.getElementById("switchToLoginBtn").innerText = "Нет аккаунта? Зарегистрироваться"; document.getElementById("authName").style.display = "none"; }
+        }
+        function handleAuth() {
+            const email = document.getElementById("authEmail").value.trim();
+            const pwd = document.getElementById("authPassword").value.trim();
+            if (!email || !pwd) { alert("Заполните email и пароль"); return; }
+            if (authMode === "register") {
+                const name = document.getElementById("authName").value.trim();
+                if (!name) { alert("Введите имя"); return; }
+                localStorage.setItem("hatmUser", JSON.stringify({name, email}));
+                currentUser = {name, email};
+                showMainApp();
+            } else {
+                const stored = localStorage.getItem("hatmUser");
+                if (stored && JSON.parse(stored).email === email) { currentUser = JSON.parse(stored); showMainApp(); }
+                else alert("Email не найден. Зарегистрируйтесь.");
+            }
+        }
+        function showMainApp() { authScreen.style.display = "none"; mainApp.style.display = "block"; updateAuthUI(); applyFilters(); renderMessages(); updateBadges(); }
+        function updateAuthUI() {
+            const authDiv = document.getElementById("authArea");
+            if (currentUser) { authDiv.innerHTML = `<div class="user-greeting"><img src="${myPhoto}" onerror="this.src='https://placehold.co/100x100'"> Привет, ${currentUser.name}</div><button class="auth-btn" id="logoutMainBtn">Выйти</button>`; document.getElementById("logoutMainBtn")?.addEventListener("click", () => { localStorage.removeItem("hatmUser"); currentUser = null; authScreen.style.display = "flex"; mainApp.style.display = "none"; setAuthMode("register"); }); }
+            else { authScreen.style.display = "flex"; mainApp.style.display = "none"; }
+        }
+        document.getElementById("authSubmitBtn").onclick = handleAuth;
+        document.getElementById("switchToLoginBtn").onclick = () => { setAuthMode(authMode === "register" ? "login" : "register"); };
+        if (currentUser) { authScreen.style.display = "none"; mainApp.style.display = "block"; updateAuthUI(); } else { setAuthMode("register"); }
+
+        function applyFilters() { Object.assign(filters, { minPrice: parseFloat(document.getElementById("priceFrom")?.value) || null, maxPrice: parseFloat(document.getElementById("priceTo")?.value) || null, district: document.getElementById("districtFilter")?.value || "", houseType: document.getElementById("houseTypeFilter")?.value || "", rooms: document.getElementById("roomsFilter")?.value || "", typeFilter: filters.typeFilter }); refreshAll(); }
+        function resetFilters() { document.getElementById("priceFrom").value = ""; document.getElementById("priceTo").value = ""; document.getElementById("districtFilter").value = ""; document.getElementById("houseTypeFilter").value = ""; document.getElementById("roomsFilter").value = ""; filters = { minPrice: null, maxPrice: null, district: "", houseType: "", rooms: "", typeFilter: filters.typeFilter }; applyFilters(); }
+        document.getElementById("applyFiltersBtn").onclick = applyFilters; document.getElementById("resetFiltersBtn").onclick = resetFilters;
+        document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => { let tab = btn.getAttribute("data-tab"); document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active")); document.getElementById(`${tab}Tab`).classList.add("active"); document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); if (tab === "favorites") renderCards("favoritesContainer", apartments.filter(a => favorites.includes(a.id)), true); if (tab === "cart") renderCards("cartContainer", apartments.filter(a => cart.includes(a.id)), true); if (tab === "messages") renderMessages(); }));
+        document.querySelectorAll(".nav-links span").forEach(span => span.addEventListener("click", () => { filters.typeFilter = span.getAttribute("data-type"); applyFilters(); document.querySelectorAll(".nav-links span").forEach(s => s.classList.remove("active")); span.classList.add("active"); }));
+        document.getElementById("favoritesIconBtn").onclick = () => document.querySelector(".tab-btn[data-tab='favorites']").click();
+        document.getElementById("cartIconBtn").onclick = () => document.querySelector(".tab-btn[data-tab='cart']").click();
+        document.getElementById("messagesIconBtn").onclick = () => document.querySelector(".tab-btn[data-tab='messages']").click();
+        document.getElementById("addBtn").onclick = () => {
+            if (!currentUser) { alert("Добавлять могут только зарегистрированные пользователи."); return; }
+            let addr = document.getElementById("newAddress").value, price = parseFloat(document.getElementById("newPrice").value), floorTxt = document.getElementById("newFloor").value, roomsVal = parseInt(document.getElementById("newRooms").value), imgUrl = document.getElementById("newImage").value, type = document.getElementById("newType").value, district = document.getElementById("newDistrict").value, houseType = document.getElementById("newHouseType").value;
+            if (!addr || isNaN(price) || !floorTxt || isNaN(roomsVal) || !imgUrl || !district || !houseType) { alert("Заполните все поля!"); return; }
+            let area = getAreaByRooms(roomsVal);
+            apartments.push({ id: nextId++, address: addr, priceMln: price, floor: floorTxt, rooms: roomsVal, area: area, sold: false, district, houseType, type, image: imgUrl, images: [imgUrl, ...galleryImages], description: "Новое объявление" });
+            applyFilters();
+            document.getElementById("newAddress").value = ""; document.getElementById("newPrice").value = ""; document.getElementById("newFloor").value = ""; document.getElementById("newRooms").value = ""; document.getElementById("newImage").value = "";
+        };
+        document.getElementById("closeDetailBtn").onclick = () => document.getElementById("detailModal").style.display = "none";
+        if (currentUser) { applyFilters(); renderMessages(); updateBadges(); }
+    </script>
+</body>
+</html>
